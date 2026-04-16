@@ -1,1 +1,113 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>TAO Workspace</title><link rel="stylesheet" href="./styles.css"/></head><body><div class="app-shell"><aside class="sidebar"><div class="brand"><h1>TAO Workspace</h1><p>Inspiré par Paperclip, orienté exécution.</p></div><button id="load-health">État backend</button><button id="load-subnets">Charger les subnets</button><div class="panel"><label for="provider">Provider</label><select id="provider"><option value="mock">mock</option><option value="nineteen">nineteen</option><option value="openai">openai</option></select></div></aside><main class="main"><section class="panel hero"><h2>Workspace IA</h2><p>Une base fonctionnelle pour explorer, discuter, comparer et préparer l’orchestration.</p></section><section class="grid"><section class="panel"><h3>Prompt</h3><textarea id="prompt" placeholder="Écris ici ton message..."></textarea><button id="send-chat">Envoyer</button></section><section class="panel"><h3>Réponse</h3><pre id="chat-output">Aucune réponse pour le moment.</pre></section></section><section class="grid"><section class="panel"><h3>Subnets</h3><div id="subnets-output">Aucun subnet chargé.</div></section><section class="panel"><h3>Historique local</h3><div id="history-output">Aucun historique.</div></section></section><section class="panel"><h3>État système</h3><pre id="health-output">Pas encore vérifié.</pre></section></main></div><script src="./app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TAO Workspace</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">TW</div>
+          <div>
+            <h1>TAO Workspace</h1>
+            <p>Inspiré de Paperclip, orienté orchestration légère.</p>
+          </div>
+        </div>
+
+        <nav class="nav-block">
+          <button class="nav-btn" id="load-health">État système</button>
+          <button class="nav-btn" id="load-subnets">Explorer les subnets</button>
+        </nav>
+
+        <section class="panel side-panel">
+          <h2>Provider</h2>
+          <label for="provider" class="field-label">Moteur actif</label>
+          <select id="provider">
+            <option value="mock">mock</option>
+            <option value="nineteen">nineteen</option>
+            <option value="openai">openai</option>
+          </select>
+        </section>
+
+        <section class="panel side-panel">
+          <h2>Vision</h2>
+          <p>
+            Une base pour explorer Bittensor, discuter avec des providers,
+            comparer les réponses, puis évoluer vers une logique plus proche de
+            Paperclip.
+          </p>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="hero panel">
+          <div>
+            <span class="eyebrow">workspace</span>
+            <h2>Interface de travail</h2>
+            <p>
+              Pas un simple playground. Une vraie base d’application pour
+              piloter des providers, observer des subnets et préparer
+              l’orchestration.
+            </p>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="panel prompt-panel">
+            <div class="panel-head">
+              <h3>Interaction IA</h3>
+              <span class="panel-tag">chat</span>
+            </div>
+
+            <label for="prompt" class="field-label">Prompt</label>
+            <textarea
+              id="prompt"
+              placeholder="Écris ici ton message..."
+            ></textarea>
+
+            <div class="actions">
+              <button id="send-chat" class="primary-btn">Envoyer</button>
+            </div>
+          </section>
+
+          <section class="panel response-panel">
+            <div class="panel-head">
+              <h3>Réponse</h3>
+              <span class="panel-tag">output</span>
+            </div>
+            <pre id="chat-output">Aucune réponse pour le moment.</pre>
+          </section>
+
+          <section class="panel subnets-panel">
+            <div class="panel-head">
+              <h3>Subnets</h3>
+              <span class="panel-tag">network</span>
+            </div>
+            <div id="subnets-output">Aucun subnet chargé.</div>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-head">
+              <h3>Historique local</h3>
+              <span class="panel-tag">memory</span>
+            </div>
+            <div id="history-output">Aucun historique.</div>
+          </section>
+        </section>
+
+        <section class="panel system-panel">
+          <div class="panel-head">
+            <h3>État système</h3>
+            <span class="panel-tag">health</span>
+          </div>
+          <pre id="health-output">Pas encore vérifié.</pre>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
