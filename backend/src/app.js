@@ -1,45 +1,17 @@
 const express = require("express");
 const cors = require("cors");
-const dotenv = require("dotenv");
-
-const { getSubnets } = require("./services/taostats");
-
-dotenv.config();
+const env = require("./config/env");
+const healthRoute = require("./routes/health");
+const subnetsRoute = require("./routes/subnets");
+const chatRoute = require("./routes/chat");
 
 const app = express();
-const PORT = process.env.PORT || 3001;
-
 app.use(cors());
 app.use(express.json());
-
-app.get("/", (req, res) => {
-  res.json({
-    ok: true,
-    message: "TAO Workspace backend is running",
-  });
+app.use("/", healthRoute);
+app.use("/api/subnets", subnetsRoute);
+app.use("/api/chat", chatRoute);
+app.use((error, req, res, next) => {
+  res.status(error.status || 500).json({ ok: false, error: error.message || "Internal Server Error", details: error.details || null });
 });
-
-app.get("/api/subnets", async (req, res) => {
-  const result = await getSubnets();
-
-  if (!result.ok) {
-    return res.status(500).json(result);
-  }
-
-  res.json(result);
-});
-
-app.post("/api/chat", (req, res) => {
-  const { prompt } = req.body || {};
-
-  res.json({
-    ok: true,
-    message: "Chat route ready",
-    prompt: prompt || "",
-    response: "Test response placeholder",
-  });
-});
-
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-});
+app.listen(env.port, () => console.log(`Server running on http://localhost:${env.port}`));
